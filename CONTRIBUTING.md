@@ -6,7 +6,7 @@ We welcome contributions to the nestjs-saop project! This document provides guid
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 22.12+ or 24.x (matches CI)
 - pnpm
 - Git
 
@@ -35,6 +35,7 @@ We welcome contributions to the nestjs-saop project! This document provides guid
    ```bash
    pnpm test
    pnpm lint
+   pnpm typecheck
    pnpm build
    ```
 

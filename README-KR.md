@@ -552,7 +552,7 @@ describe('AOP 통합 (e2e)', () => {
 
   it('서비스 메서드에 AOP 어드바이스가 적용되어야 함', () => {
     const testService = app.get(TestService);
-    const consoleSpy = jest.spyOn(console, 'log').mockImplementation();
+    const consoleSpy = vi.spyOn(console, 'log').mockImplementation();
     const result = testService.testMethod('test');
 
     expect(consoleSpy).toHaveBeenCalledWith(

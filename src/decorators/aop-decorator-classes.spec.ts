@@ -1,3 +1,4 @@
+import type { MockInstance } from 'vitest';
 import { AOP_TYPES } from '../interfaces';
 import { AOP_METADATA_KEY } from '../utils';
 import { AOPDecorator } from './aop-decorator-classes';
@@ -8,15 +9,15 @@ describe('AOPDecorator', () => {
   let mockTarget: any;
   let mockPropertyKey: string;
   let mockDescriptor: PropertyDescriptor;
-  let getMetadataSpy: jest.SpyInstance;
-  let defineMetadataSpy: jest.SpyInstance;
+  let getMetadataSpy: MockInstance<typeof Reflect.getMetadata>;
+  let defineMetadataSpy: MockInstance<typeof Reflect.defineMetadata>;
 
   beforeEach(() => {
-    mockTarget = { constructor: jest.fn() };
+    mockTarget = { constructor: vi.fn() };
     mockPropertyKey = 'testMethod';
     mockDescriptor = {};
-    getMetadataSpy = jest.spyOn(Reflect, 'getMetadata');
-    defineMetadataSpy = jest.spyOn(Reflect, 'defineMetadata');
+    getMetadataSpy = vi.spyOn(Reflect, 'getMetadata');
+    defineMetadataSpy = vi.spyOn(Reflect, 'defineMetadata');
     getMetadataSpy.mockReturnValue(undefined);
   });
 

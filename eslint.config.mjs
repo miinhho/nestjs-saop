@@ -28,7 +28,6 @@ export default [
       '*.js',
       '*.config.js',
       '*.config.ts',
-      'test/setup.ts',
       'example/**',
     ],
   },

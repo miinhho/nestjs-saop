@@ -2,7 +2,7 @@ import type { INestApplication } from '@nestjs/common';
 import { Controller, Get, Injectable, Module } from '@nestjs/common';
 import type { TestingModule } from '@nestjs/testing';
 import { Test } from '@nestjs/testing';
-import * as request from 'supertest';
+import request from 'supertest';
 import {
   AOPDecorator,
   AOPModule,
@@ -245,8 +245,7 @@ describe('AOP in Nest.js (e2e test)', () => {
   });
 
   it('/ (GET) - should return hello message with AOP tracking', async () => {
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/')
       .then(() => {
         // Check if AOP advice was executed
@@ -257,8 +256,7 @@ describe('AOP in Nest.js (e2e test)', () => {
   });
 
   it('/error (GET) - should handle error with AOP tracking', async () => {
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/error')
       .then(() => {
         // Check if AOP advice was executed
@@ -270,8 +268,7 @@ describe('AOP in Nest.js (e2e test)', () => {
   });
 
   it('/data (GET) - should return data with AOP tracking', async () => {
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/data')
       .then(() => {
         // Check if AOP advice was executed
@@ -285,8 +282,7 @@ describe('AOP in Nest.js (e2e test)', () => {
   it('should verify AOP before advice execution', () => {
     const initialBeforeCount = AOPTracker.beforeCount;
 
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/')
       .then(() => {
         // Check if AOP before advice was executed
@@ -298,8 +294,7 @@ describe('AOP in Nest.js (e2e test)', () => {
   it('should verify AOP afterReturning advice execution', async () => {
     const initialAfterReturningCount = AOPTracker.afterReturningCount;
 
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/data')
       .then(() => {
         // Check if AOP afterReturning advice was executed
@@ -312,8 +307,7 @@ describe('AOP in Nest.js (e2e test)', () => {
   it('should verify AOP afterThrowing advice execution', async () => {
     const initialAfterThrowingCount = AOPTracker.afterThrowingCount;
 
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/error')
       .then(() => {
         // Check if AOP afterThrowing advice was executed
@@ -324,8 +318,7 @@ describe('AOP in Nest.js (e2e test)', () => {
   });
 
   it('should verify AOP options are passed correctly', async () => {
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/')
       .then(() => {
         // Check if options are passed correctly to before advice
@@ -335,8 +328,7 @@ describe('AOP in Nest.js (e2e test)', () => {
 
   it('should verify AOP options are passed correctly to afterReturning', async () => {
     AOPTracker.reset();
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/data-with-options')
       .then(() => {
         // Check if options are passed correctly to afterReturning advice
@@ -346,8 +338,7 @@ describe('AOP in Nest.js (e2e test)', () => {
 
   it('should verify AOP options are passed correctly to afterThrowing', async () => {
     AOPTracker.reset();
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/error-with-options')
       .then(() => {
         // Check if options are passed correctly to afterThrowing advice
@@ -357,8 +348,7 @@ describe('AOP in Nest.js (e2e test)', () => {
 
   it('should handle multiple decorators with different options', async () => {
     AOPTracker.reset();
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/multiple-decorators')
       .then(() => {
         // Check if multiple before decorators with different options are handled correctly
@@ -373,8 +363,7 @@ describe('AOP in Nest.js (e2e test)', () => {
   it('should handle empty options object', async () => {
     AOPTracker.reset();
     // Test with empty options - this should work without issues
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/data')
       .then(() => {
         expect(AOPTracker.lastAfterReturningOptions).toEqual({});
@@ -382,8 +371,7 @@ describe('AOP in Nest.js (e2e test)', () => {
   });
 
   it('should handle custom options correctly', async () => {
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/custom-options')
       .then(() => {
         // Check if custom options are passed correctly
@@ -392,8 +380,7 @@ describe('AOP in Nest.js (e2e test)', () => {
   });
 
   it('should handle AOP without order (default order)', async () => {
-    return request
-      .default(app.getHttpServer())
+    return request(app.getHttpServer())
       .get('/no-order')
       .then(response => {
         // The before advice ran, and the method returned its real value.

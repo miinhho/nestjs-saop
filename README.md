@@ -558,7 +558,7 @@ describe('AOP Integration (e2e)', () => {
   it('should apply AOP advice to service methods', () => {
     const testService = app.get(TestService);
 
-    const consoleSpy = jest.spyOn(console, 'log').mockImplementation();
+    const consoleSpy = vi.spyOn(console, 'log').mockImplementation();
 
     const result = testService.testMethod('test');
 

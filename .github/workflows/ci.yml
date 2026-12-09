@@ -10,7 +10,10 @@ on:
       - 'src/**/*.ts'
       - 'test/**/*.ts'
       - 'package.json'
-      - 'jest.config.ts'
+      - 'vitest.config.mts'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/ci.yml'
       - 'tsconfig.json'
       - 'tsconfig.build.json'
   pull_request:
@@ -19,7 +22,10 @@ on:
       - 'src/**/*.ts'
       - 'test/**/*.ts'
       - 'package.json'
-      - 'jest.config.ts'
+      - 'vitest.config.mts'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/ci.yml'
       - 'tsconfig.json'
       - 'tsconfig.build.json'
     
@@ -51,6 +57,9 @@ jobs:
 
       - name: Run linter
         run: pnpm run lint
+
+      - name: Type-check tests and source
+        run: pnpm run typecheck
 
       - name: Run tests with coverage
         run: pnpm run test:coverage

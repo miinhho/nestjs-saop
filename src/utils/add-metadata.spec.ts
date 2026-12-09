@@ -1,18 +1,19 @@
+import type { MockInstance } from 'vitest';
 import { AOP_TYPES } from '../interfaces';
 import { addMetadata, AOP_METADATA_KEY } from './add-metadata';
 
 describe('addMetadata', () => {
   let mockTarget: any;
   let mockPropertyKey: string | symbol;
-  let getMetadataSpy: jest.SpyInstance;
-  let defineMetadataSpy: jest.SpyInstance;
+  let getMetadataSpy: MockInstance<typeof Reflect.getMetadata>;
+  let defineMetadataSpy: MockInstance<typeof Reflect.defineMetadata>;
 
   beforeEach(() => {
-    mockTarget = { constructor: jest.fn() };
+    mockTarget = { constructor: vi.fn() };
     mockPropertyKey = 'testMethod';
 
-    getMetadataSpy = jest.spyOn(Reflect, 'getMetadata');
-    defineMetadataSpy = jest.spyOn(Reflect, 'defineMetadata');
+    getMetadataSpy = vi.spyOn(Reflect, 'getMetadata');
+    defineMetadataSpy = vi.spyOn(Reflect, 'defineMetadata');
   });
 
   it('should add metadata for the first time when no existing metadata', () => {
