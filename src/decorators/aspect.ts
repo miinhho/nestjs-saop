@@ -53,5 +53,5 @@ export const Aspect = ({ order = Number.MAX_SAFE_INTEGER }: AspectOptions = {}):
   applyDecorators(
     SetMetadata(AOP_CLASS_METADATA_KEY, true),
     SetMetadata(AOP_ORDER_METADATA_KEY, order),
-    Injectable,
+    Injectable(),
   );

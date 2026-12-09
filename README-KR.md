@@ -38,6 +38,9 @@ Nest.js 에서의 Spring 스타일 AOP (Aspect Oriented Programming)
 
 ## Installation
 
+NestJS 9, 10, 11과 12.x(12.0.1 이상)를 지원합니다.
+NestJS 12를 사용할 때는 Node.js 22.12+ 또는 24.x처럼 CommonJS에서 ES 모듈을 로드할 수 있는 버전이 필요합니다.
+
 ```bash
 npm install nestjs-saop
 # 또는
