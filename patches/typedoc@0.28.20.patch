@@ -1,0 +1,20 @@
+diff --git a/dist/node-utils.js b/dist/node-utils.js
+index 96a483d44c9ca066a5128dc40abcffdb8a3aee4b..a8588f1c529a9a6ea8b0e2d716d1902c68a07af3 100644
+--- a/dist/node-utils.js
++++ b/dist/node-utils.js
+@@ -325,12 +325,9 @@ function glob(pattern, root, options = {}) {
+       if (childPath[childPath.length - 1] === "node_modules" && !shouldIncludeNodeModules) {
+         return false;
+       }
+-      return mini.set.some((row) => mini.matchOne(
+-        childPath,
+-        row,
+-        /* partial */
+-        true
+-      ));
++      // minimatch 11 removed matchOne; partial match preserves traversal after undoing negation.
++      // https://github.com/TypeStrong/typedoc/pull/3169
++      return mini.match(childPath.join("/"), true) !== mini.negate;
+     },
+     matchDirectories: options.includeDirectories,
+     followSymlinks: options.followSymlinks
