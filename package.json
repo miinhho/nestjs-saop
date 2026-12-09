@@ -34,8 +34,8 @@
     "typedoc": "typedoc"
   },
   "peerDependencies": {
-    "@nestjs/common": "^9 || ^10 || ^11",
-    "@nestjs/core": "^9 || ^10 || ^11",
+    "@nestjs/common": "^9 || ^10 || ^11 || ^12.0.1",
+    "@nestjs/core": "^9 || ^10 || ^11 || ^12.0.1",
     "reflect-metadata": "^0.1.13 || ^0.2.0",
     "rxjs": "^7.5.6"
   },
