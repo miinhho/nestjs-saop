@@ -1,4 +1,5 @@
 import { applyDecorators, Injectable, SetMetadata } from '@nestjs/common';
+import { SCOPE_OPTIONS_METADATA } from '@nestjs/common/constants';
 
 /**
  * AOP class metadata key for ＠Aspect decorator
@@ -35,8 +36,8 @@ export type AspectOptions = {
 /**
  * Class decorator to mark a class as AOP decorator
  *
- * Classes decorated with ＠Aspect are automatically registered as injectable
- * services and can be used to apply cross-cutting concerns to methods.
+ * Marks the class as injectable without replacing its configured scope.
+ * Register the class as a Nest provider to apply its advice.
  *
  * @param order - The order in which this aspect should be applied. Lower values execute first.
  * @returns A class decorator function
@@ -53,5 +54,7 @@ export const Aspect = ({ order = Number.MAX_SAFE_INTEGER }: AspectOptions = {}):
   applyDecorators(
     SetMetadata(AOP_CLASS_METADATA_KEY, true),
     SetMetadata(AOP_ORDER_METADATA_KEY, order),
-    Injectable,
+    (target: Function) => {
+      Injectable(Reflect.getMetadata(SCOPE_OPTIONS_METADATA, target))(target);
+    },
   );
