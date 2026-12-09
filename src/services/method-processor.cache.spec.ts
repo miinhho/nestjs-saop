@@ -17,7 +17,7 @@ describe('MethodProcessor - Cache Functionality', () => {
    */
   const trackProcessing = (decoratorClass: Function = class {}) => {
     const counter = { reads: 0 };
-    jest.spyOn(Reflect, 'getMetadata').mockImplementation((key, _target, propertyKey) => {
+    vi.spyOn(Reflect, 'getMetadata').mockImplementation((key, _target, propertyKey) => {
       if (key === AOP_METADATA_KEY) {
         if (propertyKey !== undefined) counter.reads++;
         return propertyKey === 'method1'
@@ -128,7 +128,7 @@ describe('MethodProcessor - Cache Functionality', () => {
 
   describe('Edge cases', () => {
     it('should handle invalid wrappers gracefully without caching', () => {
-      jest.spyOn(Reflect, 'getMetadata').mockReturnValue(undefined);
+      vi.spyOn(Reflect, 'getMetadata').mockReturnValue(undefined);
 
       expect(service.processInstanceMethods(null as any)).toEqual({ methods: [], metatype: null });
       expect(service.processInstanceMethods(undefined as any)).toEqual({
@@ -153,7 +153,7 @@ describe('MethodProcessor - Cache Functionality', () => {
       (TestClass.prototype as any).__proto__ = { maliciousMethod: () => {} };
 
       const wrapper = { instance: new TestClass(), metatype: TestClass } as any;
-      jest.spyOn(Reflect, 'getMetadata').mockReturnValue(undefined);
+      vi.spyOn(Reflect, 'getMetadata').mockReturnValue(undefined);
 
       const result = service.processInstanceMethods(wrapper);
       expect(result.methods).toEqual([]);
@@ -168,7 +168,7 @@ describe('MethodProcessor - Cache Functionality', () => {
         method1() {}
       }
       const wrapper = { instance: new TestClass(), metatype: TestClass } as any;
-      jest.spyOn(Reflect, 'getMetadata').mockReturnValue(undefined);
+      vi.spyOn(Reflect, 'getMetadata').mockReturnValue(undefined);
 
       const results = await Promise.all(
         Array.from({ length: 100 }, () => Promise.resolve(service.processInstanceMethods(wrapper))),

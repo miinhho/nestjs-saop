@@ -20,24 +20,24 @@ describe('DecoratorApplier', () => {
 
       class MockAOPDecorator implements IAOPDecorator {
         before() {
-          return jest.fn();
+          return vi.fn();
         }
         after() {
-          return jest.fn();
+          return vi.fn();
         }
         afterReturning() {
-          return jest.fn();
+          return vi.fn();
         }
         afterThrowing() {
-          return jest.fn();
+          return vi.fn();
         }
         around() {
-          return jest.fn().mockReturnValue('around result');
+          return vi.fn().mockReturnValue('around result');
         }
       }
       const mockAOPDecorator = new MockAOPDecorator();
-      jest.spyOn(mockAOPDecorator, 'before');
-      jest.spyOn(mockAOPDecorator, 'after');
+      vi.spyOn(mockAOPDecorator, 'before');
+      vi.spyOn(mockAOPDecorator, 'after');
 
       const decorators: AOPDecoratorMetadataWithOrder[] = [
         {
@@ -177,7 +177,7 @@ describe('DecoratorApplier', () => {
     it('should handle decorator without decoratorClass gracefully', () => {
       const instance = {};
       const methodName = 'testMethod';
-      const originalMethod = jest.fn();
+      const originalMethod = vi.fn();
 
       const descriptor = { value: originalMethod, configurable: true };
 
@@ -202,7 +202,7 @@ describe('DecoratorApplier', () => {
       const instance = {};
       class UnrelatedDecorator {}
       const methodName = 'testMethod';
-      const originalMethod = jest.fn();
+      const originalMethod = vi.fn();
       const descriptor = { value: originalMethod, configurable: true };
 
       Object.defineProperty(Object.getPrototypeOf(instance), methodName, descriptor);
@@ -231,7 +231,7 @@ describe('DecoratorApplier', () => {
 
       const instance = new TestClass();
       const methodName = 'nonExistentMethod';
-      const originalMethod = jest.fn();
+      const originalMethod = vi.fn();
 
       const decorators: AOPDecoratorMetadataWithOrder[] = [
         { type: AOP_TYPES.BEFORE, options: {}, order: 0, decoratorClass: TestClass },
@@ -260,44 +260,44 @@ describe('DecoratorApplier', () => {
 
       class MockAOPDecorator1 implements IAOPDecorator {
         before() {
-          return jest.fn();
+          return vi.fn();
         }
         after() {
-          return jest.fn();
+          return vi.fn();
         }
         afterReturning() {
-          return jest.fn();
+          return vi.fn();
         }
         afterThrowing() {
-          return jest.fn();
+          return vi.fn();
         }
         around() {
-          return jest.fn();
+          return vi.fn();
         }
       }
 
       class MockAOPDecorator2 implements IAOPDecorator {
         before() {
-          return jest.fn();
+          return vi.fn();
         }
         after() {
-          return jest.fn();
+          return vi.fn();
         }
         afterReturning() {
-          return jest.fn();
+          return vi.fn();
         }
         afterThrowing() {
-          return jest.fn();
+          return vi.fn();
         }
         around() {
-          return jest.fn();
+          return vi.fn();
         }
       }
 
       const mockDecorator1 = new MockAOPDecorator1();
       const mockDecorator2 = new MockAOPDecorator2();
-      jest.spyOn(mockDecorator1, 'before');
-      jest.spyOn(mockDecorator2, 'before');
+      vi.spyOn(mockDecorator1, 'before');
+      vi.spyOn(mockDecorator2, 'before');
 
       const decorators: AOPDecoratorMetadataWithOrder[] = [
         {
@@ -342,24 +342,24 @@ describe('DecoratorApplier', () => {
 
       class MockAOPDecorator implements IAOPDecorator {
         before() {
-          return jest.fn();
+          return vi.fn();
         }
         after() {
-          return jest.fn();
+          return vi.fn();
         }
         afterReturning() {
-          return jest.fn();
+          return vi.fn();
         }
         afterThrowing() {
-          return jest.fn();
+          return vi.fn();
         }
         around() {
-          return jest.fn();
+          return vi.fn();
         }
       }
 
       const mockDecorator = new MockAOPDecorator();
-      jest.spyOn(mockDecorator, 'before');
+      vi.spyOn(mockDecorator, 'before');
 
       const decorators: AOPDecoratorMetadataWithOrder[] = [
         {
@@ -392,7 +392,7 @@ describe('DecoratorApplier', () => {
     it('should handle null instance', () => {
       const instance = null;
       const methodName = 'testMethod';
-      const originalMethod = jest.fn();
+      const originalMethod = vi.fn();
 
       const decorators: AOPDecoratorMetadataWithOrder[] = [
         { type: AOP_TYPES.BEFORE, options: {}, order: 0, decoratorClass: {} as any },
@@ -436,19 +436,19 @@ describe('DecoratorApplier', () => {
     it('should find matching decorator instance', () => {
       class MockAOPDecorator implements IAOPDecorator {
         before() {
-          return jest.fn();
+          return vi.fn();
         }
         after() {
-          return jest.fn();
+          return vi.fn();
         }
         afterReturning() {
-          return jest.fn();
+          return vi.fn();
         }
         afterThrowing() {
-          return jest.fn();
+          return vi.fn();
         }
         around() {
-          return jest.fn();
+          return vi.fn();
         }
       }
 
@@ -473,19 +473,19 @@ describe('DecoratorApplier', () => {
     it('should return null if no matching decorator found', () => {
       class MockAOPDecorator implements IAOPDecorator {
         before() {
-          return jest.fn();
+          return vi.fn();
         }
         after() {
-          return jest.fn();
+          return vi.fn();
         }
         afterReturning() {
-          return jest.fn();
+          return vi.fn();
         }
         afterThrowing() {
-          return jest.fn();
+          return vi.fn();
         }
         around() {
-          return jest.fn();
+          return vi.fn();
         }
       }
 
@@ -528,19 +528,19 @@ describe('DecoratorApplier', () => {
     it('should handle empty methodName in findTargetDecorator', () => {
       class MockAOPDecorator implements IAOPDecorator {
         before() {
-          return jest.fn();
+          return vi.fn();
         }
         after() {
-          return jest.fn();
+          return vi.fn();
         }
         afterReturning() {
-          return jest.fn();
+          return vi.fn();
         }
         afterThrowing() {
-          return jest.fn();
+          return vi.fn();
         }
         around() {
-          return jest.fn();
+          return vi.fn();
         }
       }
 
@@ -565,19 +565,19 @@ describe('DecoratorApplier', () => {
     it('should handle special characters in methodName', () => {
       class MockAOPDecorator implements IAOPDecorator {
         before() {
-          return jest.fn();
+          return vi.fn();
         }
         after() {
-          return jest.fn();
+          return vi.fn();
         }
         afterReturning() {
-          return jest.fn();
+          return vi.fn();
         }
         afterThrowing() {
-          return jest.fn();
+          return vi.fn();
         }
         around() {
-          return jest.fn();
+          return vi.fn();
         }
       }
 
@@ -603,7 +603,7 @@ describe('DecoratorApplier', () => {
   describe('combineChains', () => {
     it('should execute the final execution function with the given args', () => {
       const instance = {};
-      const execution = jest.fn().mockReturnValue('result');
+      const execution = vi.fn().mockReturnValue('result');
 
       const combinedMethod = (service as any).combineChains({ execution, instance });
 

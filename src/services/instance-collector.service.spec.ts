@@ -1,16 +1,17 @@
 import { DiscoveryService } from '@nestjs/core';
+import type { Mocked } from 'vitest';
 import { AOP_CLASS_METADATA_KEY } from '../decorators';
 import type { IAOPDecorator } from '../interfaces';
 import { InstanceCollector } from './instance-collector.service';
 
 describe('InstanceCollector', () => {
   let service: InstanceCollector;
-  let mockDiscoveryService: jest.Mocked<DiscoveryService>;
+  let mockDiscoveryService: Mocked<DiscoveryService>;
 
   beforeEach(() => {
     mockDiscoveryService = {
-      getControllers: jest.fn(),
-      getProviders: jest.fn(),
+      getControllers: vi.fn(),
+      getProviders: vi.fn(),
     } as any;
 
     service = new InstanceCollector(mockDiscoveryService);
@@ -38,11 +39,11 @@ describe('InstanceCollector', () => {
   describe('collectAOPDecorators', () => {
     it('should collect AOP decorators from providers', () => {
       const mockAOPDecorator: IAOPDecorator = {
-        before: jest.fn(),
-        after: jest.fn(),
-        afterReturning: jest.fn(),
-        afterThrowing: jest.fn(),
-        around: jest.fn(),
+        before: vi.fn(),
+        after: vi.fn(),
+        afterReturning: vi.fn(),
+        afterThrowing: vi.fn(),
+        around: vi.fn(),
       };
 
       const mockProviders = [
@@ -50,8 +51,8 @@ describe('InstanceCollector', () => {
         { instance: 'nonAOPProvider' } as any,
       ];
 
-      Reflect.hasMetadata = jest.fn();
-      (Reflect.hasMetadata as jest.Mock)
+      const hasMetadata = vi
+        .spyOn(Reflect, 'hasMetadata')
         .mockReturnValueOnce(true) // First provider is AOP decorator
         .mockReturnValueOnce(false); // Second is not
 
@@ -60,14 +61,14 @@ describe('InstanceCollector', () => {
       const result = service.collectAOPDecorators();
 
       expect(result).toEqual([mockAOPDecorator]);
-      expect(Reflect.hasMetadata).toHaveBeenCalledWith(
+      expect(hasMetadata).toHaveBeenCalledWith(
         AOP_CLASS_METADATA_KEY,
         mockAOPDecorator.constructor,
       );
     });
 
     it('should cache the result and not re-scan providers on subsequent calls', () => {
-      Reflect.hasMetadata = jest.fn().mockReturnValue(false);
+      vi.spyOn(Reflect, 'hasMetadata').mockReturnValue(false);
       mockDiscoveryService.getProviders.mockReturnValue([{ instance: {} } as any]);
 
       const first = service.collectAOPDecorators();
@@ -84,14 +85,11 @@ describe('InstanceCollector', () => {
       const mockInstance = {};
       const wrapper = { instance: mockInstance };
 
-      Reflect.hasMetadata = jest.fn().mockReturnValue(true);
+      const hasMetadata = vi.spyOn(Reflect, 'hasMetadata').mockReturnValue(true);
 
       (service as any).isAOPDecorator(wrapper);
 
-      expect(Reflect.hasMetadata).toHaveBeenCalledWith(
-        AOP_CLASS_METADATA_KEY,
-        mockInstance.constructor,
-      );
+      expect(hasMetadata).toHaveBeenCalledWith(AOP_CLASS_METADATA_KEY, mockInstance.constructor);
     });
   });
 });

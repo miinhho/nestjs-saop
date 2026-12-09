@@ -1,5 +1,6 @@
 import type { TestingModule } from '@nestjs/testing';
 import { Test } from '@nestjs/testing';
+import type { Mocked } from 'vitest';
 import { AOPModule } from './aop.module';
 import { AOP_TYPES, AOPDecoratorMetadataWithOrder, AOPMethodWithDecorators } from './interfaces';
 import { DecoratorApplier } from './services/decorator-applier.service';
@@ -8,27 +9,27 @@ import { MethodProcessor } from './services/method-processor.service';
 import { logger } from './utils';
 
 // Mock the resolveMetatype utility
-jest.mock('./utils/resolve-metatype', () => ({
-  resolveMetatype: jest.fn(wrapper => wrapper.metatype),
+vi.mock('./utils/resolve-metatype', () => ({
+  resolveMetatype: vi.fn(wrapper => wrapper.metatype),
 }));
 
 describe('AOPModule', () => {
   let module: TestingModule;
   let aopModule: AOPModule;
-  let instanceCollector: jest.Mocked<InstanceCollector>;
-  let methodProcessor: jest.Mocked<MethodProcessor>;
-  let decoratorApplier: jest.Mocked<DecoratorApplier>;
+  let instanceCollector: Mocked<InstanceCollector>;
+  let methodProcessor: Mocked<MethodProcessor>;
+  let decoratorApplier: Mocked<DecoratorApplier>;
 
   beforeEach(async () => {
     const mockInstanceCollector = {
-      collectAllInstances: jest.fn().mockReturnValue([]),
-      collectAOPDecorators: jest.fn().mockReturnValue([]),
+      collectAllInstances: vi.fn().mockReturnValue([]),
+      collectAOPDecorators: vi.fn().mockReturnValue([]),
     };
     const mockMethodProcessor = {
-      processInstanceMethods: jest.fn().mockReturnValue([]),
+      processInstanceMethods: vi.fn().mockReturnValue([]),
     };
     const mockDecoratorApplier = {
-      applyDecorators: jest.fn(),
+      applyDecorators: vi.fn(),
     };
 
     module = await Test.createTestingModule({
@@ -61,7 +62,7 @@ describe('AOPModule', () => {
 
   describe('onModuleInit', () => {
     it('should call initializeAOP on module init', () => {
-      const initializeAOPSpy = jest.spyOn(aopModule as any, 'initializeAOP');
+      const initializeAOPSpy = vi.spyOn(aopModule as any, 'initializeAOP');
 
       aopModule.onModuleInit();
 
@@ -87,7 +88,7 @@ describe('AOPModule', () => {
     });
 
     it('should log and rethrow when initialization fails', () => {
-      const errorSpy = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+      const errorSpy = vi.spyOn(logger, 'error').mockImplementation(() => undefined);
       instanceCollector.collectAllInstances.mockReturnValue(null as any);
 
       expect(() => (aopModule as any).initializeAOP()).toThrow();
@@ -195,7 +196,7 @@ describe('AOPModule', () => {
     });
 
     it('should log and not rethrow when processing one instance fails', () => {
-      const errorSpy = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+      const errorSpy = vi.spyOn(logger, 'error').mockImplementation(() => undefined);
       const mockWrapper = { instance: {}, metatype: class Test {}, name: 'FailWrapper' } as any;
       methodProcessor.processInstanceMethods.mockImplementation(() => {
         throw new Error('processing failed');
@@ -219,7 +220,7 @@ describe('AOPModule', () => {
         { type: AOP_TYPES.BEFORE, options: {}, decoratorClass: TestDecorator, order: 0 },
       ];
       const mockAOPDecorators = [{ name: TestDecorator.name }];
-      const originalMethod = jest.fn();
+      const originalMethod = vi.fn();
 
       (mockWrapper.metatype.prototype as any).testMethod = originalMethod;
 
@@ -270,7 +271,7 @@ describe('AOPModule', () => {
       }
       const mockWrapper = { instance: {}, metatype: TestDecorator };
       const mockAOPDecorators = [{ name: TestDecorator.name }];
-      const originalMethod = jest.fn();
+      const originalMethod = vi.fn();
 
       (mockWrapper.metatype.prototype as any).testMethod = originalMethod;
 
@@ -299,7 +300,7 @@ describe('AOPModule', () => {
       const mockDecorators: AOPDecoratorMetadataWithOrder[] = [
         { type: AOP_TYPES.BEFORE, options: {}, decoratorClass: TestDecorator, order: 0 },
       ];
-      const originalMethod = jest.fn();
+      const originalMethod = vi.fn();
 
       (mockWrapper.metatype.prototype as any).testMethod = originalMethod;
 
@@ -321,12 +322,12 @@ describe('AOPModule', () => {
     });
 
     it('should log and not rethrow when applying decorators fails', () => {
-      const errorSpy = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+      const errorSpy = vi.spyOn(logger, 'error').mockImplementation(() => undefined);
       class TestDecorator {
         testMethod() {}
       }
       const mockWrapper = { instance: {}, metatype: TestDecorator, name: 'FailWrapper' } as any;
-      const originalMethod = jest.fn();
+      const originalMethod = vi.fn();
       (mockWrapper.metatype.prototype as any).testMethod = originalMethod;
       decoratorApplier.applyDecorators.mockImplementation(() => {
         throw new Error('apply failed');
@@ -361,7 +362,7 @@ describe('AOPModule', () => {
         { type: AOP_TYPES.BEFORE, options: {}, decoratorClass: TestDecorator, order: 0 },
       ];
       const mockAOPDecorators = [{ name: TestDecorator.name }];
-      const originalMethod = jest.fn();
+      const originalMethod = vi.fn();
 
       (mockWrapper.metatype.prototype as any)[symbolMethod] = originalMethod;
 

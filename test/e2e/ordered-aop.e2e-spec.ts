@@ -2,7 +2,7 @@ import type { INestApplication } from '@nestjs/common';
 import { Controller, Get, Injectable, Module } from '@nestjs/common';
 import type { TestingModule } from '@nestjs/testing';
 import { Test } from '@nestjs/testing';
-import * as request from 'supertest';
+import request from 'supertest';
 import {
   AOPDecorator,
   AOPModule,
@@ -225,7 +225,7 @@ describe('AOP Order in Nest.js (e2e test)', () => {
 
   describe('AOP Execution Order', () => {
     it('should execute AOPs in ascending order of priority values', async () => {
-      await request.default(app.getHttpServer()).get('/ordered');
+      await request(app.getHttpServer()).get('/ordered');
 
       expect(AOPTracker.executionOrder.slice(0, 4)).toEqual([
         'First-Before',
@@ -236,7 +236,7 @@ describe('AOP Order in Nest.js (e2e test)', () => {
     });
 
     it('should handle negative order values correctly', async () => {
-      await request.default(app.getHttpServer()).get('/negative-order');
+      await request(app.getHttpServer()).get('/negative-order');
 
       expect(AOPTracker.executionOrder.slice(0, 3)).toEqual([
         'Negative-Before',
@@ -246,7 +246,7 @@ describe('AOP Order in Nest.js (e2e test)', () => {
     });
 
     it('should execute high order values after low order values', async () => {
-      await request.default(app.getHttpServer()).get('/high-order');
+      await request(app.getHttpServer()).get('/high-order');
 
       expect(AOPTracker.executionOrder.slice(0, 3)).toEqual([
         'First-Before',
@@ -258,7 +258,7 @@ describe('AOP Order in Nest.js (e2e test)', () => {
 
   describe('AOP Types', () => {
     it('should handle before and afterReturning correctly', async () => {
-      await request.default(app.getHttpServer()).get('/complex');
+      await request(app.getHttpServer()).get('/complex');
 
       expect(AOPTracker.executionOrder).toEqual([
         'Complex-Before',
@@ -269,7 +269,7 @@ describe('AOP Order in Nest.js (e2e test)', () => {
     });
 
     it('should handle exceptions with afterThrowing', async () => {
-      await request.default(app.getHttpServer()).get('/error').expect(500);
+      await request(app.getHttpServer()).get('/error').expect(500);
 
       expect(AOPTracker.executionOrder).toEqual([
         'Complex-Before',
@@ -280,7 +280,7 @@ describe('AOP Order in Nest.js (e2e test)', () => {
     });
 
     it('should handle async methods with around AOP', async () => {
-      await request.default(app.getHttpServer()).get('/async');
+      await request(app.getHttpServer()).get('/async');
 
       expect(AOPTracker.executionOrder).toEqual([
         'Async-Around-Before',

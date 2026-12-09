@@ -27,7 +27,7 @@ describe('resolveMetatype', () => {
     });
 
     it('should return null for metatype without prototype', () => {
-      const mockFunction = jest.fn();
+      const mockFunction = vi.fn();
       mockFunction.prototype = null;
 
       const wrapper = {

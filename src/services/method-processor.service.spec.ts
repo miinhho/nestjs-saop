@@ -27,7 +27,7 @@ describe('MethodProcessor', () => {
         metatype: TestClass,
       } as any;
 
-      jest.spyOn(Reflect, 'getMetadata').mockImplementation((key, target, propertyKey) => {
+      vi.spyOn(Reflect, 'getMetadata').mockImplementation((key, target, propertyKey) => {
         if (key === AOP_METADATA_KEY) {
           if (propertyKey === 'method1') return mockDecorators;
           if (propertyKey === 'method2') return undefined;
@@ -67,7 +67,7 @@ describe('MethodProcessor', () => {
         metatype: TestClass,
       } as any;
 
-      jest.spyOn(Reflect, 'getMetadata').mockReturnValue(undefined);
+      vi.spyOn(Reflect, 'getMetadata').mockReturnValue(undefined);
 
       const result = service.processInstanceMethods(wrapper);
 
@@ -110,7 +110,7 @@ describe('MethodProcessor', () => {
         metatype: TestClass,
       } as any;
 
-      const getMetadataSpy = jest.spyOn(Reflect, 'getMetadata');
+      const getMetadataSpy = vi.spyOn(Reflect, 'getMetadata');
       getMetadataSpy.mockImplementation((key, target, propertyKey) => {
         if (key === AOP_METADATA_KEY && propertyKey === 'method1') {
           return [{ type: AOP_TYPES.BEFORE, options: {}, decoratorClass: TestClass }];
@@ -164,8 +164,8 @@ describe('MethodProcessor', () => {
       const mockOrder = 1;
 
       const methodName = 'testMethod';
-      jest.spyOn(service as any, 'getAspectDecorator').mockReturnValue(mockDecorators);
-      jest.spyOn(service as any, 'getAspectOrderDecorator').mockReturnValue(mockOrder);
+      vi.spyOn(service as any, 'getAspectDecorator').mockReturnValue(mockDecorators);
+      vi.spyOn(service as any, 'getAspectOrderDecorator').mockReturnValue(mockOrder);
 
       const result = (service as any).getDecorators(TestDecorator, methodName);
 
@@ -183,9 +183,9 @@ describe('MethodProcessor', () => {
       ];
 
       const methodName = 'testMethod';
-      jest.spyOn(service as any, 'getAspectDecorator').mockReturnValue(mockDecorators);
+      vi.spyOn(service as any, 'getAspectDecorator').mockReturnValue(mockDecorators);
 
-      jest.spyOn(Reflect, 'getMetadata').mockReturnValue('1');
+      vi.spyOn(Reflect, 'getMetadata').mockReturnValue('1');
 
       expect(() => {
         (service as any).getDecorators(TestDecorator, methodName);
@@ -200,8 +200,8 @@ describe('MethodProcessor', () => {
         { type: AOP_TYPES.BEFORE, options: {}, decoratorClass: TestDecorator },
       ];
 
-      jest.spyOn(service as any, 'getAspectDecorator').mockReturnValue(mockDecorators);
-      jest.spyOn(Reflect, 'getMetadata').mockReturnValue(undefined);
+      vi.spyOn(service as any, 'getAspectDecorator').mockReturnValue(mockDecorators);
+      vi.spyOn(Reflect, 'getMetadata').mockReturnValue(undefined);
 
       expect(() => {
         (service as any).getDecorators(TestDecorator, 'testMethod');
@@ -210,7 +210,7 @@ describe('MethodProcessor', () => {
 
     it('should return undefined when no decorators exist', () => {
       const methodName = 'testMethod';
-      jest.spyOn(service as any, 'getAspectDecorator').mockReturnValue(undefined);
+      vi.spyOn(service as any, 'getAspectDecorator').mockReturnValue(undefined);
 
       const result = (service as any).getDecorators({}, methodName);
 
@@ -227,10 +227,9 @@ describe('MethodProcessor', () => {
         { type: AOP_TYPES.AFTER, options: {}, decoratorClass: TestDecorator },
       ];
 
-      jest.spyOn(service as any, 'getAspectDecorator').mockReturnValue(mockDecorators);
+      vi.spyOn(service as any, 'getAspectDecorator').mockReturnValue(mockDecorators);
 
-      jest
-        .spyOn(Reflect, 'getMetadata')
+      vi.spyOn(Reflect, 'getMetadata')
         .mockReturnValueOnce(1) // First decorator has valid order
         .mockReturnValueOnce(undefined); // Second decorator has no order
 
