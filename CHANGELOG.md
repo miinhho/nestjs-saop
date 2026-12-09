@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.5.1] - 2026.12.09
+
+### Added
+
+* Support NestJS 12.0.1 and later 12.x releases while retaining NestJS 9–11 support in https://github.com/miinhho/nestjs-saop/pull/67
+
+### Fixed
+
+* Keep `@Aspect()` from replacing the decorated class on NestJS 12, and preserve existing provider scope settings in https://github.com/miinhho/nestjs-saop/pull/67
+
+### Chore
+
+* Update vulnerable dependencies in the root project and logging example in https://github.com/miinhho/nestjs-saop/pull/63 and https://github.com/miinhho/nestjs-saop/pull/64
+* Migrate the library's unit and E2E tests from Jest to Vitest in https://github.com/miinhho/nestjs-saop/pull/66
+
+**Full Changelog**: https://github.com/miinhho/nestjs-saop/compare/v0.5.0...v0.5.1
+
 ## [0.5.0] - 2026.05.31
 
 ### Fixed
